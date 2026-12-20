@@ -1,0 +1,70 @@
+{
+  "allow-lan": false,
+  "bind-address": "127.0.0.1",
+  "disable-keep-alive": false,
+  "dns": {
+    "enable": false
+  },
+  "geo-auto-update": false,
+  "geodata-mode": false,
+  "keep-alive-idle": 15,
+  "keep-alive-interval": 15,
+  "log-level": "info",
+  "mixed-port": 17897,
+  "mode": "rule",
+  "proxies": [
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "Relay",
+      "network": "tcp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "<YOUR_REALITY_PUBLIC_KEY>",
+        "short-id": "<YOUR_REALITY_SHORT_ID>"
+      },
+      "server": "<YOUR_VPS_IP>",
+      "servername": "<YOUR_REALITY_SNI_DOMAIN>",
+      "tls": true,
+      "type": "vless",
+      "udp": false,
+      "uuid": "<YOUR_VLESS_UUID>"
+    },
+    {
+      "dialer-proxy": "Relay",
+      "name": "StaticISP",
+      "password": "<YOUR_STATIC_ISP_PASSWORD>",
+      "port": 12323,
+      "server": "<YOUR_STATIC_ISP_HOST_OR_IP>",
+      "type": "http",
+      "username": "<YOUR_STATIC_ISP_USERNAME>"
+    }
+  ],
+  "rules": [
+    "NETWORK,udp,REJECT",
+    "DOMAIN,api.ipify.org,StaticISP",
+    "DOMAIN,www.cloudflare.com,StaticISP",
+    "DOMAIN,api.myip.com,StaticISP",
+    "DOMAIN,ifconfig.me,StaticISP",
+    "DOMAIN-SUFFIX,openai.com,StaticISP",
+    "DOMAIN-SUFFIX,chatgpt.com,StaticISP",
+    "DOMAIN-SUFFIX,oaistatic.com,StaticISP",
+    "DOMAIN-SUFFIX,oaiusercontent.com,StaticISP",
+    "DOMAIN-SUFFIX,oaistatsig.com,StaticISP",
+    "DOMAIN-SUFFIX,statsigapi.net,StaticISP",
+    "DOMAIN-SUFFIX,challenges.cloudflare.com,StaticISP",
+    "DOMAIN-SUFFIX,auth0.com,StaticISP",
+    "DOMAIN-SUFFIX,local,DIRECT",
+    "DOMAIN-SUFFIX,lan,DIRECT",
+    "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+    "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+    "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+    "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
+    "IP-CIDR,169.254.0.0/16,DIRECT,no-resolve",
+    "MATCH,Relay"
+  ],
+  "tun": {
+    "enable": false
+  }
+}

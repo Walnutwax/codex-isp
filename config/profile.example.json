@@ -1,0 +1,12 @@
+{
+  "proxy_host": "127.0.0.1",
+  "proxy_port": 17897,
+  "proxy_name": "",
+  "relay_name": "",
+  "expected_exit_ip": "",
+  "manage_codex_env": true,
+  "auto_exit_with_codex": false,
+  "codex_exe_path": "",
+  "extra_isp_suffixes": [],
+  "extra_direct_suffixes": []
+}
